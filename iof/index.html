@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Regularização — Taxa de Emissão Serasa</title>
+  <meta name="description"
+    content="Pagamento recebido. Para liberar seu relatório de crédito é obrigatório quitar a taxa de emissão (não reembolsável). Valor: R$ 41,82.">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --pink: #E1187D;
+      --pink-dark: #C4146D;
+      --pink-light: #F8E1EF;
+      --pink-50: #FDF2F8;
+      --ink: #1a1a2e;
+      --paper: #FAF5F8;
+    }
+
+    html,
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Arial, sans-serif;
+      font-synthesis-weight: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    .brand {
+      background: linear-gradient(135deg, #E1187D 0%, #C4146D 100%);
+      border-bottom: 3px solid rgba(255, 255, 255, .25);
+    }
+
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(1200px 600px at 50% -10%, rgba(225, 24, 125, .08), transparent),
+        linear-gradient(180deg, #ffffff 0%, var(--paper) 100%);
+    }
+
+    .loader-card {
+      width: min(560px, 92vw);
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 14px 40px rgba(225, 24, 125, .10);
+      border: 1px solid rgba(225, 24, 125, .12);
+      padding: 28px;
+      text-align: center;
+    }
+
+    .badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      margin: 0 auto 12px;
+      background: linear-gradient(135deg, var(--pink) 0%, var(--pink-dark) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--pink);
+      opacity: .25;
+      animation: pulse 1.2s infinite;
+      display: inline-block;
+      margin: 0 5px
+    }
+
+    .dot:nth-child(2) {
+      animation-delay: .2s
+    }
+
+    .dot:nth-child(3) {
+      animation-delay: .4s
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: .25;
+        transform: translateY(0)
+      }
+
+      50% {
+        opacity: 1;
+        transform: translateY(-3px)
+      }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    .pp-card {
+      background: #fff;
+      border-radius: 20px;
+      border: 1px solid rgba(225, 24, 125, .10);
+      box-shadow: 0 10px 32px rgba(225, 24, 125, .07);
+    }
+
+    .btn-serasa {
+      background: linear-gradient(135deg, #E1187D 0%, #C4146D 100%);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      font-weight: 800;
+      letter-spacing: .2px;
+      transition: filter .15s, box-shadow .15s, transform .05s;
+      box-shadow: 0 6px 20px rgba(225, 24, 125, .25);
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn-serasa:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 8px 24px rgba(225, 24, 125, .30)
+    }
+
+    .btn-serasa:active {
+      transform: translateY(1px)
+    }
+
+    .btn-serasa:focus {
+      outline: 3px solid rgba(225, 24, 125, .30);
+      outline-offset: 2px
+    }
+
+    .info-box {
+      border-radius: 14px;
+      border: 1px solid rgba(225, 24, 125, .15);
+      background: linear-gradient(135deg, var(--pink-50) 0%, #fff 100%);
+      padding: 1rem 1.25rem;
+    }
+
+    .section-box {
+      border-radius: 14px;
+      border: 1px solid rgba(225, 24, 125, .10);
+      background: #fff;
+      padding: 1rem 1.25rem;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="brand shadow-lg">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="logo.png" alt="Logo" class="h-10 w-10 rounded-lg object-cover">
+        <span class="text-white font-semibold text-sm md:text-base">Serasa — Portal de Pagamentos</span>
+      </div>
+      <span class="text-white/90 font-semibold text-sm md:text-base">Finalize a regularização</span>
+    </div>
+  </header>
+
+  <!-- LOADER -->
+  <div id="loader" role="status" aria-live="polite">
+    <div class="loader-card">
+      <div class="badge" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2 4.5 6v6c0 5.25 3.64 10.15 7.5 11.5 3.86-1.35 7.5-6.25 7.5-11.5V6L12 2z"></path>
+        </svg>
+      </div>
+      <h1 id="loader-title" class="text-lg font-extrabold text-neutral-900">Verificando pagamento…</h1>
+      <p id="loader-sub" class="mt-1 text-sm text-neutral-600">Confirmando dados e preparando emissão do relatório</p>
+      <div class="mt-4"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    </div>
+  </div>
+
+  <!-- Confetti (canvas) -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- CONTEÚDO -->
+  <main id="content"
+    class="opacity-0 pointer-events-none select-none transition-opacity duration-500 max-w-5xl mx-auto px-4 py-8 relative z-10">
+    <section class="pp-card p-6 md:p-8">
+      <div class="flex items-center gap-3 mb-2">
+        <img src="logo.png" alt="Logo" class="h-9 w-9 rounded-lg object-cover">
+        <h1 id="iof-heading" class="text-2xl md:text-3xl font-extrabold text-neutral-900">Solicitação recebida</h1>
+      </div>
+
+      <div class="mt-5 info-box">
+        <p class="text-sm text-neutral-900">
+          Para <strong>liberar seu relatório de crédito</strong>, é obrigatório quitar a <strong>taxa de
+            emissão</strong> referente a esta solicitação.
+        </p>
+        <p class="mt-2 text-sm font-semibold" style="color:var(--pink)">Valor da taxa: <span id="iof-tax-value"
+            class="font-bold">R$
+            41,82</span></p>
+        <ul class="mt-3 text-[13px] text-neutral-800 list-disc pl-5 space-y-1.5">
+          <li><strong>Obrigatório</strong> para prosseguir com a liberação do relatório.</li>
+          <li><strong>Não reembolsável</strong> após a emissão/pagamento.</li>
+          <li>Sem pagamento, a solicitação será <strong>encerrada automaticamente</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="mt-7">
+        <div class="text-xs font-semibold uppercase tracking-wider" style="color:var(--pink-dark); opacity:.8">Taxa de
+          emissão</div>
+        <div class="mt-2 flex items-baseline gap-3">
+          <div id="iof-main-value" class="text-4xl md:text-5xl font-black" style="color:var(--pink)">R$ 41,82</div>
+          <div class="text-sm" style="color:var(--pink-dark); opacity:.7">valor único</div>
+        </div>
+        <p class="mt-3 text-sm text-neutral-700">
+          Clique para gerar o QR Code/Cópia e Cola (PIX) e concluir a regularização.
+        </p>
+
+        <button id="btn-pay" onclick="generateIOFPix()" class="btn-serasa w-full mt-5 block text-center no-underline">
+          <span id="btn-pay-text">Pagar taxa agora (PIX <span id="btn-value">R$ 41,82</span>)</span>
+        </button>
+
+        <div class="error-msg" id="error-msg"
+          style="color: #ef4444; font-size: 13px; text-align: center; margin-top: 12px; display: none;"></div>
+
+        <div id="pix-section"
+          class="mt-6 flex flex-col items-center p-6 bg-white rounded-2xl border-2 border-[#E1187D] text-center"
+          style="display: none;">
+          <h3 class="text-lg font-bold text-neutral-900 mb-1">Pix gerado com sucesso!</h3>
+          <p class="text-sm text-neutral-500 mb-4">Copie o código abaixo e pague no app do seu banco:</p>
+          <div id="qr-wrap" class="flex justify-center mb-4"></div>
+          <div id="pix-code"
+            class="bg-gray-100 p-3 rounded-lg text-xs font-mono break-all text-left mb-4 select-all text-neutral-800">
+          </div>
+          <button id="btn-copy" onclick="copyPixCode()"
+            class="w-[full] px-6 py-3 bg-[#E1187D] hover:bg-[#C4146D] text-white rounded-xl font-bold transition-colors">Copiar
+            código Pix</button>
+
+          <div id="checking-payment" class="items-center justify-center gap-2 mt-4 text-[#E1187D] font-semibold text-sm"
+            style="display: none;">
+            <div class="w-2 h-2 rounded-full bg-[#E1187D] animate-pulse"></div>
+            Aguardando pagamento...
+          </div>
+        </div>
+
+        <p class="mt-3 text-[11px] text-neutral-500 text-center">
+          O relatório é liberado automaticamente após a compensação do pagamento.
+        </p>
+      </div>
+
+      <div class="mt-7 section-box">
+        <h3 class="font-semibold" style="color:var(--pink)">Taxa de emissão — o que é</h3>
+        <p class="mt-1.5 text-sm text-neutral-700">
+          A taxa de emissão cobre o processamento e a liberação do seu relatório de crédito no Serasa.
+          É um valor único e não reembolsável, conforme os termos de uso do serviço.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-8 text-center text-xs text-neutral-400">
+    © 2026 Serasa — Portal de Pagamentos.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="js/iof.js" defer=""></script>
+</body>
+
+</html>

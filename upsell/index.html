@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taxa de Processamento</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f5f7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 16px;
+        }
+
+        .upsell-container {
+            max-width: 520px;
+            width: 100%;
+        }
+
+        .upsell-title {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .upsell-title h1 {
+            font-size: 32px;
+            font-weight: 900;
+            color: #1a1a2e;
+            line-height: 1.2;
+        }
+
+        .upsell-title p {
+            font-size: 14px;
+            color: #888;
+            margin-top: 8px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            border-left: 4px solid #e10075;
+            padding: 24px;
+            margin-top: 24px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.7;
+        }
+
+        .value-card {
+            background: linear-gradient(135deg, #fff0f6 0%, #ffe0ee 100%);
+            border-radius: 16px;
+            border-left: 4px solid #e10075;
+            padding: 28px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .value-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .value-amount {
+            font-size: 42px;
+            font-weight: 900;
+            color: #e10075;
+        }
+
+        .value-sub {
+            font-size: 13px;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        .process-card {
+            background: white;
+            border-radius: 16px;
+            border-left: 4px solid #e10075;
+            padding: 24px;
+            margin-top: 20px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .process-card h3 {
+            font-size: 20px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 16px;
+        }
+
+        .process-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .process-card li {
+            font-size: 14px;
+            color: #444;
+            padding: 6px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .process-card li::before {
+            content: '•';
+            color: #e10075;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .btn-pay {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            margin-top: 24px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #e10075 0%, #c90060 100%);
+            color: white;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+            box-shadow: 0 6px 20px rgba(225, 0, 117, 0.3);
+        }
+
+        .btn-pay:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(225, 0, 117, 0.4);
+        }
+
+        .btn-pay:active {
+            transform: translateY(0);
+        }
+
+        .btn-pay:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .secure-text {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 13px;
+            color: #999;
+        }
+
+        /* PIX Section (hidden by default) */
+        .pix-section {
+            display: none;
+            background: white;
+            border-radius: 16px;
+            border: 2px solid #e10075;
+            padding: 28px;
+            margin-top: 24px;
+            text-align: center;
+        }
+
+        .pix-section.show {
+            display: block;
+        }
+
+        .pix-section h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+        }
+
+        .pix-section .pix-sub {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 16px;
+        }
+
+        .qr-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .pix-code-box {
+            background: #f5f5f7;
+            border-radius: 10px;
+            padding: 14px;
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 11px;
+            color: #333;
+            margin-bottom: 16px;
+            text-align: left;
+            user-select: all;
+        }
+
+        .btn-copy {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 10px;
+            background: #e10075;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .btn-copy:hover {
+            background: #c90060;
+        }
+
+        .error-msg {
+            color: #ef4444;
+            font-size: 13px;
+            text-align: center;
+            margin-top: 12px;
+            display: none;
+        }
+
+        /* Loader */
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        /* Checking payment indicator */
+        .checking-payment {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+            font-size: 13px;
+            color: #e10075;
+            font-weight: 600;
+        }
+
+        .checking-payment.show {
+            display: flex;
+        }
+
+        .checking-dot {
+            width: 8px;
+            height: 8px;
+            background: #e10075;
+            border-radius: 50%;
+            animation: pulse-dot 1.5s infinite;
+        }
+
+        @keyframes pulse-dot {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.3;
+                transform: scale(0.8);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="upsell-container">
+        <div class="upsell-title">
+            <h1 id="upsell-heading">Pagamento da Taxa Obrigatória</h1>
+            <p>Finalize seu processo de regularização</p>
+        </div>
+
+        <div class="card">
+            <p>Para a emissão do seu comprovativo oficial de quitação de dívidas e para garantir a atualização do seu
+                score de crédito nos sistemas de proteção ao crédito, é necessário o pagamento da Taxa de Processamento
+                Eletrônico (TPE).</p>
+            <br>
+            <p>Esta taxa cobre os custos operacionais e de processamento junto aos órgãos de proteção ao crédito.</p>
+        </div>
+
+        <div class="value-card">
+            <div class="value-label">VALOR DA TAXA</div>
+            <div class="value-amount" id="upsell-value">R$ 78,25</div>
+            <div class="value-sub">Taxa única obrigatória</div>
+        </div>
+
+        <div class="process-card">
+            <h3>Processo após o pagamento</h3>
+            <ul>
+                <li>Confirmação automática do pagamento</li>
+                <li>Emissão e envio do comprovativo por email</li>
+                <li>Atualização do score de crédito em até 24 horas</li>
+            </ul>
+        </div>
+
+        <!-- Pre-PIX -->
+        <button class="btn-pay" id="btn-pay" onclick="generateUpsellPix()">
+            <span id="btn-pay-text">Pagar Taxa Agora</span>
+        </button>
+
+        <div class="error-msg" id="error-msg"></div>
+
+        <!-- Post-PIX -->
+        <div class="pix-section" id="pix-section">
+            <h3>Pix gerado com sucesso!</h3>
+            <p class="pix-sub">Copie o código abaixo e pague no app do seu banco:</p>
+            <div class="qr-wrap" id="qr-wrap"></div>
+            <div class="pix-code-box" id="pix-code"></div>
+            <button class="btn-copy" id="btn-copy" onclick="copyPixCode()">Copiar código Pix</button>
+            <div class="checking-payment" id="checking-payment">
+                <div class="checking-dot"></div>
+                Aguardando pagamento...
+            </div>
+        </div>
+
+        <p class="secure-text">✓ Pagamento seguro e protegido</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

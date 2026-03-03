@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout Segurou</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS variables -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Tailwind CSS (via CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: ["class"],
+            theme: {
+                extend: {
+                    colors: {
+                        border: "hsl(var(--border))",
+                        input: "hsl(var(--input))",
+                        ring: "hsl(var(--ring))",
+                        background: "hsl(var(--background))",
+                        foreground: "hsl(var(--foreground))",
+                        label: "hsl(var(--label))",
+                        primary: {
+                            DEFAULT: "hsl(var(--primary))",
+                            foreground: "hsl(var(--primary-foreground))",
+                        },
+                        secondary: {
+                            DEFAULT: "hsl(var(--secondary))",
+                            foreground: "hsl(var(--secondary-foreground))",
+                        },
+                        destructive: {
+                            DEFAULT: "hsl(var(--destructive))",
+                            foreground: "hsl(var(--destructive-foreground))",
+                        },
+                        muted: {
+                            DEFAULT: "hsl(var(--muted))",
+                            foreground: "hsl(var(--muted-foreground))",
+                        },
+                        accent: {
+                            DEFAULT: "hsl(var(--accent))",
+                            foreground: "hsl(var(--accent-foreground))",
+                        },
+                        popover: {
+                            DEFAULT: "hsl(var(--popover))",
+                            foreground: "hsl(var(--popover-foreground))",
+                        },
+                        card: {
+                            DEFAULT: "hsl(var(--card))",
+                            foreground: "hsl(var(--card-foreground))",
+                        },
+                    },
+                    borderRadius: {
+                        lg: "var(--radius)",
+                        md: "calc(var(--radius) - 2px)",
+                        sm: "calc(var(--radius) - 4px)",
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="min-h-screen bg-background font-sans antialiased">
+    <!-- Social Proof Notification -->
+    <div id="social-proof"
+        class="fixed top-4 right-4 z-50 max-w-xs transition-all duration-500 -translate-y-full opacity-0">
+        <div class="flex items-center gap-3 rounded-xl border border-border bg-card p-3 shadow-lg">
+            <img src="assets/img/serasa-logo.png" alt="Serasa" class="h-8 w-8 rounded-md flex-shrink-0" />
+            <div class="min-w-0">
+                <p id="sp-name" class="text-sm font-semibold text-card-foreground truncate">Nome</p>
+                <p class="text-xs text-muted-foreground">
+                    quitou suas dívidas por <span class="font-bold text-primary" id="sp-value">R$ 0,00</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="border-b border-border bg-card shadow-sm">
+        <div class="mx-auto max-w-5xl px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <img src="assets/img/serasa-logo.png" alt="Serasa" class="h-9 w-9 rounded-lg" />
+                <h1 class="text-lg font-bold text-card-foreground">Checkout</h1>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs text-muted-foreground">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="h-3.5 w-3.5">
+                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <span>Conexão segura</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <div class="mx-auto max-w-5xl px-4 pt-6">
+        <div class="w-full h-40 rounded-xl overflow-hidden">
+            <img src="assets/img/feirao-banner.jpeg" alt="Feirão Serasa Limpa Nome"
+                class="w-full h-full object-cover" />
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="mx-auto max-w-5xl px-4 py-8">
+        <div class="flex flex-col lg:flex-row gap-6">
+            <div class="flex-1 space-y-6 lg:max-w-xl">
+
+                <!-- Cart Summary -->
+                <div class="rounded-xl bg-card shadow-sm border border-border overflow-hidden">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-5">
+                            <h2 class="text-lg font-semibold text-card-foreground">Resumo do pedido</h2>
+                            <span
+                                class="flex h-6 w-6 items-center justify-center rounded-full bg-accent text-xs font-bold text-accent-foreground">1</span>
+                        </div>
+                        <div class="flex items-center gap-3 pb-4 border-b border-border">
+                            <img src="assets/img/serasa-logo.png" alt="Serasa"
+                                class="h-12 w-12 rounded-lg object-cover" />
+                            <div class="flex-1">
+                                <p class="text-sm font-semibold text-card-foreground" id="cart-product-name">Feirão
+                                    Serasa 2026</p>
+                                <p class="text-xs text-muted-foreground" id="cart-product-desc">Feirão Serasa 2026</p>
+                            </div>
+                            <span class="text-sm text-muted-foreground">1 un.</span>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-muted-foreground">Subtotal</span>
+                                <span class="text-card-foreground" id="cart-subtotal">R$ 98,52</span>
+                            </div>
+                            <div class="flex items-center justify-between text-base font-bold">
+                                <span class="text-card-foreground">Total</span>
+                                <span class="text-card-foreground" id="cart-total">R$ 98,52</span>
+                            </div>
+                        </div>
+                        <div class="mt-5 flex items-center justify-center gap-2 text-sm text-primary font-medium">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="h-5 w-5">
+                                <path
+                                    d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                                <path d="m9 12 2 2 4-4" />
+                            </svg>
+                            <span>Ambiente seguro</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Identification Form -->
+                <div class="rounded-xl bg-card p-6 shadow-sm border border-border">
+                    <h2 class="text-lg font-semibold text-card-foreground mb-5">Identificação</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-label mb-1.5">E-mail</label>
+                            <input type="email" id="email" placeholder="email@email.com"
+                                class="w-full rounded-lg border border-input bg-card px-3 py-2.5 text-sm text-card-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-colors" />
+                            <p id="err-email" class="mt-1 text-xs text-destructive hidden"></p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-label mb-1.5">Telefone</label>
+                            <input type="tel" id="phone" placeholder="(99) 99999-9999"
+                                class="w-full rounded-lg border border-input bg-card px-3 py-2.5 text-sm text-card-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-colors" />
+                            <p id="err-phone" class="mt-1 text-xs text-destructive hidden"></p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-label mb-1.5">Nome completo</label>
+                            <input type="text" id="name" placeholder="Nome e Sobrenome"
+                                class="w-full rounded-lg border border-input bg-card px-3 py-2.5 text-sm text-card-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-colors" />
+                            <p id="err-name" class="mt-1 text-xs text-destructive hidden"></p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-label mb-1.5">CPF/CNPJ</label>
+                            <input type="text" id="cpf" placeholder="123.456.789-12"
+                                class="w-full rounded-lg border border-input bg-card px-3 py-2.5 text-sm text-card-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-colors" />
+                            <p id="err-cpf" class="mt-1 text-xs text-destructive hidden"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="api-error" class="text-sm text-destructive text-center hidden"></p>
+
+                <!-- Payment Section -->
+                <div class="rounded-xl bg-card p-6 shadow-sm border border-border">
+                    <h2 class="text-lg font-semibold text-card-foreground mb-5">Pagamento</h2>
+                    <div class="mb-5">
+                        <button
+                            class="flex items-center gap-2 rounded-lg border-2 border-primary px-4 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-primary/5">
+                            <img src="assets/img/pix-logo.png" alt="Pix" class="h-5 object-contain" />
+                            <span class="font-bold text-[#32BCAD] text-base">Pix</span>
+                        </button>
+                    </div>
+
+                    <!-- Pre Pix Generation -->
+                    <div id="pre-pix-section">
+                        <div class="rounded-lg border border-border bg-muted/30 p-4 mb-5">
+                            <p class="text-sm text-muted-foreground leading-relaxed">
+                                Ao selecionar o Pix, você será encaminhado para um ambiente seguro para finalizar seu
+                                pagamento.
+                            </p>
+                        </div>
+                        <button id="btn-generate-pix"
+                            class="w-full rounded-lg bg-primary py-3.5 text-sm font-bold uppercase tracking-wider text-primary-foreground transition-all hover:brightness-110 active:scale-[0.98] shadow-md disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+                            <span id="btn-text">Gerar Pix</span>
+                            <svg id="btn-loader" class="h-4 w-4 animate-spin hidden" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Post Pix Generation (Hidden initially) -->
+                    <div id="post-pix-section"
+                        class="hidden rounded-lg border border-primary/30 bg-primary/5 p-5 text-center space-y-3">
+                        <p class="text-sm font-semibold text-card-foreground">Pix gerado com sucesso!</p>
+                        <p class="text-xs text-muted-foreground">Copie o código abaixo e pague no app do seu banco:</p>
+
+                        <div class="flex justify-center" id="qr-container">
+                            <div class="relative w-48 h-48">
+                                <img id="qr-image" src="" alt="QR Code Pix" class="w-full h-full rounded-lg" />
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <img src="assets/img/serasa-logo.png" alt="Serasa"
+                                        class="w-10 h-10 rounded-md bg-white p-0.5 shadow-sm" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rounded-lg bg-card border border-border p-3">
+                            <p id="pix-code" class="text-xs text-card-foreground break-all font-mono select-all">
+                                <!-- PIX CODE GOES HERE -->
+                            </p>
+                        </div>
+
+                        <button id="btn-copy-pix"
+                            class="rounded-lg px-6 py-2.5 text-sm font-bold transition-all active:scale-[0.98] bg-primary text-primary-foreground hover:brightness-110">
+                            Copiar código Pix
+                        </button>
+                        <div id="payment-checking"
+                            class="hidden mt-3 flex items-center justify-center gap-2 text-xs text-primary font-semibold">
+                            <svg class="h-3 w-3 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+                            </svg>
+                            Aguardando pagamento...
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Coluna Direita / Reviews -->
+            <div class="lg:w-[380px] space-y-6">
+                <!-- Seletor de Segurança -->
+                <div
+                    class="flex items-center justify-center gap-2 rounded-full border border-border bg-card py-2.5 px-6 shadow-sm mx-auto w-fit lg:w-full">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="h-4 w-4 text-[#32BCAD]">
+                        <path
+                            d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                        <path d="m9 12 2 2 4-4" />
+                    </svg>
+                    <span class="text-sm font-semibold text-card-foreground">Ambiente seguro</span>
+                </div>
+
+                <!-- Card de Reviews -->
+                <div class="rounded-xl bg-card p-6 shadow-sm border border-border space-y-6">
+
+                    <!-- Review 1 -->
+                    <div class="space-y-3">
+                        <div class="flex items-start justify-between">
+                            <div class="flex items-center gap-3">
+                                <img src="assets/img/reviews/reclame-aqui.png" alt="Reclame Aqui"
+                                    class="h-10 w-10 object-contain rounded-full" />
+                                <span class="font-medium text-sm text-card-foreground">Reclame Aqui</span>
+                            </div>
+                            <div class="flex gap-0.5 text-yellow-400">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                    class="w-4 h-4">
+                                    <path fill-rule="evenodd"
+                                        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                    class="w-4 h-4">
+                                    <path fill-rule="evenodd"
+                                        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                    class="w-4 h-4">
+                                    <path fill-rule="evenodd"
+                                        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                    class="w-4 h-4">
+                                    <path fill-rule="evenodd"
+                                        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                    class="w-4 h-4">
+                                    <path fill-rule="evenodd"
+                                        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="text-sm text-card-foreground/80 leading-relaxed font-medium">
+                            Avaliado com 9,6/10 no Reclame Aqui, o Serasa se destaca pela credibilidade e satisfação dos
+                            clientes.
+                        </p>
+                    </div>
+
+                    <div class="h-px w-full bg-border"></div>
+
+                    <!-- Review 2 -->
+                    <div class="space-y-3">
+                        <div class="flex items-start justify-between">
+                            <div class="flex items-center gap-3">
+                                <img src="assets/img/reviews/wagner.jpg" alt="Wagner"
+                                    class="h-10 w-10 object-cover rounded-full" />
+                                <span
+                                    class="font-medium text-sm text-card-foreground leading-tight uppercase">WAGNER<br />WIECZORKOSKI</span>
+                            </div>
+                            <div class="flex gap-0.5 text-yellow-400">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                    class="w-4 h-4">
+                                    <path fill-rule="evenodd"
+                                        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                    class="w-4 h-4">
+                                    <path fill-rule="evenodd"
+                                        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                    class="w-4 h-4">
+                                    <path fill-rule="evenodd"
+                                        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                    class="w-4 h-4">
+                                    <path fill-rule="evenodd"
+                                        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                <!-- Half star via text/HTML entity approximation as fallback -->
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                    class="w-4 h-4 opacity-50">
+                                    <path fill-rule="evenodd"
+                                        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="text-sm text-card-foreground/80 leading-relaxed font-medium">
+                            Meu nome ficou limpo com 24 horas, agradeço.
+                        </p>
+                    </div>
+
+                    <div class="h-px w-full bg-border"></div>
+
+                    <!-- Review 3 -->
+                    <div class="space-y-3">
+                        <div class="flex items-start justify-between">
+                            <div class="flex items-center gap-3">
+                                <img src="assets/img/reviews/agda.jpg" alt="Agda Santos"
+                                    class="h-10 w-10 object-cover rounded-full" />
+                                <span class="font-medium text-sm text-card-foreground">Agda Santos</span>
+                            </div>
+                            <div class="flex gap-0.5 text-yellow-400">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                    class="w-4 h-4">
+                                    <path fill-rule="evenodd"
+                                        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                    class="w-4 h-4">
+                                    <path fill-rule="evenodd"
+                                        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                    class="w-4 h-4">
+                                    <path fill-rule="evenodd"
+                                        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                    class="w-4 h-4">
+                                    <path fill-rule="evenodd"
+                                        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="text-sm text-card-foreground/80 leading-relaxed font-medium">
+                            Realizei a quitação da minha dívida em poucos minutos. Gratidão ao Feirão
+                        </p>
+                    </div>
+
+                    <div class="h-px w-full bg-border"></div>
+
+                    <!-- Review 4 -->
+                    <div class="space-y-3">
+                        <div class="flex items-start justify-between">
+                            <div class="flex items-center gap-3">
+                                <img src="assets/img/reviews/mariano.jpg" alt="Mariano de lima"
+                                    class="h-10 w-10 object-cover rounded-full" />
+                                <span class="font-medium text-sm text-card-foreground">Mariano de lima</span>
+                            </div>
+                            <div class="flex gap-0.5 text-yellow-400">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                    class="w-4 h-4">
+                                    <path fill-rule="evenodd"
+                                        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                    class="w-4 h-4">
+                                    <path fill-rule="evenodd"
+                                        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                    class="w-4 h-4">
+                                    <path fill-rule="evenodd"
+                                        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                    class="w-4 h-4">
+                                    <path fill-rule="evenodd"
+                                        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                    class="w-4 h-4 opacity-50">
+                                    <path fill-rule="evenodd"
+                                        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="text-sm text-card-foreground/80 leading-relaxed font-medium">
+                            O Feirão 2026 provou que sempre existe uma segunda chance. Paguei minha dívida com um
+                            descontão!
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

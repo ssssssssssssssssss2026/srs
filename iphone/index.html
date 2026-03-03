@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal de Pagamentos — PIX</title>
+  <meta name="description"
+    content="Página genérica para solicitar pagamento via PIX. Não representa qualquer órgão público.">
+
+
+  <!-- Tailwind -->
+  <script async="" src="js/fbevents.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;900&display=swap" rel="stylesheet">
+
+
+  <!-- Estilos base / tema -->
+  <style>
+    :root {
+      --pink: #E1187D;
+      --pink-700: #BE1166;
+      --pink-50: #FDF2F7;
+      --ink: #111827;
+      --paper: #F9FAFB;
+    }
+
+    html,
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Arial, sans-serif;
+      font-synthesis-weight: none;
+      text-rendering: optimizeLegibility
+    }
+
+    .brand {
+      background: var(--pink);
+      border-bottom: 4px solid var(--pink-700)
+    }
+
+    .brand .brand-title {
+      color: #fff
+    }
+
+    .pp-card {
+      background: #fff;
+      border: 1px solid rgba(225, 24, 125, .10);
+      border-radius: 16px;
+      box-shadow: 0 10px 32px rgba(225, 24, 125, .07)
+    }
+
+    .btn-serasa {
+      background: var(--pink);
+      color: #fff;
+      border-radius: 10px;
+      padding: .95rem 1rem;
+      font-weight: 800;
+      letter-spacing: .2px;
+      transition: filter .15s, box-shadow .15s, transform .02s;
+      box-shadow: 0 6px 16px rgba(225, 24, 125, .20)
+    }
+
+    .btn-serasa:hover {
+      filter: brightness(1.06)
+    }
+
+    .btn-serasa:active {
+      transform: translateY(1px)
+    }
+
+    .btn-serasa:focus {
+      outline: 3px solid rgba(225, 24, 125, .30);
+      outline-offset: 2px
+    }
+
+    /* Loader */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(1200px 600px at 50% -10%, rgba(225, 24, 125, .08), transparent), linear-gradient(180deg, #ffffff 0%, #fef5f9 100%);
+    }
+
+    .loader-card {
+      width: min(560px, 92vw);
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 14px 34px rgba(225, 24, 125, .08);
+      border: 1px solid rgba(225, 24, 125, .10);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      margin: 0 auto 10px;
+      background: var(--pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--pink);
+      opacity: .25;
+      animation: pulse 1.2s infinite;
+      display: inline-block;
+      margin: 0 4px
+    }
+
+    .dot:nth-child(2) {
+      animation-delay: .2s
+    }
+
+    .dot:nth-child(3) {
+      animation-delay: .4s
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: .25;
+        transform: translateY(0)
+      }
+
+      50% {
+        opacity: 1;
+        transform: translateY(-3px)
+      }
+    }
+
+    /* Confetti */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    .info-box {
+      border-radius: 14px;
+      border: 1px solid rgba(225, 24, 125, .15);
+      background: linear-gradient(135deg, var(--pink-50) 0%, #fff 100%);
+      padding: 1rem 1.25rem;
+    }
+  </style>
+
+
+  <!-- Google tag (gtag.js) -->
+  <script async="" src="https://www.googletagmanager.com/gtag/js?id=AW-17510961501"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'AW-17510961501');
+  </script>
+
+
+  <!-- Meta Pixel -->
+  <script>
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () {
+        n.callMethod ?
+          n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+      }; if (!f._fbq) f._fbq = n;
+      n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0;
+      t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s)
+    }
+      (window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2252875915171901'); fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1151870286760975&ev=PageView&noscript=1" />
+  </noscript>
+
+
+  <!-- ExitGuard (mantido) -->
+
+</head>
+
+
+<header class="brand shadow-lg">
+  <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <img src="../iof/logo.png" alt="Logo" class="h-10 w-10 rounded-lg object-cover">
+      <span class="text-white font-semibold text-sm md:text-base">Serasa — Portal de Pagamentos</span>
+    </div>
+    <span class="text-white/90 font-semibold text-sm md:text-base">Finalize a regularização</span>
+  </div>
+</header>
+
+<!-- LOADER -->
+<div id="loader" role="status" aria-live="polite">
+  <div class="loader-card">
+    <div class="badge" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 2 4.5 6v6c0 5.25 3.64 10.15 7.5 11.5 3.86-1.35 7.5-6.25 7.5-11.5V6L12 2z"></path>
+      </svg>
+    </div>
+    <h1 id="loader-title" class="text-lg font-extrabold text-neutral-900">Verificando pagamentos…</h1>
+    <p id="loader-sub" class="mt-1 text-sm text-neutral-700">Confirmando IOF e ICM pagos</p>
+    <div class="mt-3"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+  </div>
+</div>
+
+
+<!-- Confetti (canvas) -->
+<canvas id="confetti-canvas"></canvas>
+
+
+<!-- Main -->
+<main id="content"
+  class="opacity-0 pointer-events-none select-none transition-opacity duration-500 max-w-5xl mx-auto px-4 py-8 relative z-10">
+  <section class="pp-card p-6 md:p-8">
+    <div class="flex items-center gap-3 mb-2">
+      <img src="../iof/logo.png" alt="Logo" class="h-9 w-9 rounded-lg object-cover">
+      <h1 id="iphone-heading" class="text-2xl md:text-3xl font-extrabold text-neutral-900">Atualização do Relatório</h1>
+    </div>
+
+    <div class="mt-5 info-box">
+      <p class="text-sm text-neutral-900">
+        Todas as taxas obrigatórias anteriores foram pagas com sucesso e o relatório está sendo gerado. ✅<br><br>
+        No entanto, nosso sistema identificou <strong>um registro adicional pendente</strong> em seu nome. Para concluir
+        a liberação com a pontuação 100% atualizada, é necessário quitar esta taxa final.
+      </p>
+      <p class="mt-2 text-sm font-semibold" style="color:var(--pink)">Valor da taxa pendente: <span
+          id="iphone-tax-value" class="font-bold">R$ 62,50</span></p>
+    </div>
+
+    <div class="mt-6">
+      <div class="text-xs font-semibold uppercase tracking-wide text-neutral-500">TAXA DE REGISTRO ADICIONAL</div>
+      <div class="mt-2 flex items-baseline gap-3">
+        <div id="iphone-main-value" class="text-4xl md:text-5xl font-black" style="color:var(--pink)">R$ 62,50</div>
+        <div class="text-sm text-neutral-500">valor único</div>
+      </div>
+      <p class="mt-3 text-sm text-neutral-800">
+        Clique para gerar o QR Code/Cópia e Cola (PIX) e concluir a regularização integral.
+      </p>
+
+      <!-- BOTÃO (mantém o ID para seu JS) -->
+      <button id="btn-gerar-pix" class="btn-serasa w-full mt-5">
+        Pagar taxa agora (PIX <span id="btn-value">R$ 62,50</span>)
+      </button>
+
+      <p class="mt-3 text-center text-[11px] text-neutral-500">
+        O relatório completo é liberado automaticamente após a compensação do pagamento.
+      </p>
+    </div>
+
+    <!-- Seção PIX (Oculta até gerar) -->
+    <div id="pix-section" class="mt-6 hidden flex-col items-center">
+      <div class="mb-4 text-center">
+        <h2 class="text-lg font-bold text-neutral-900">QR Code gerado!</h2>
+        <p class="text-sm text-neutral-600">Escaneie com o app do seu banco ou copie o código abaixo.</p>
+      </div>
+
+      <div id="qr-wrap"
+        class="p-3 bg-white rounded-xl shadow-sm border border-neutral-100 flex items-center justify-center mb-4 transition-transform duration-300 hover:scale-[1.02]">
+        <!-- QR preenchido via JS -->
+      </div>
+
+      <div class="w-full relative">
+        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+          <svg class="h-5 w-5 text-neutral-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
+            fill="currentColor">
+            <path d="M8 2a1 1 0 000 2h2a1 1 0 100-2H8z"></path>
+            <path
+              d="M3 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v6h-4.586l1.293-1.293a1 1 0 00-1.414-1.414l-3 3a1 1 0 000 1.414l3 3a1 1 0 001.414-1.414L10.414 13H15v3a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+            </path>
+          </svg>
+        </div>
+        <div id="pix-code"
+          class="w-full pl-10 pr-4 py-3 bg-neutral-50 border border-neutral-200 rounded-lg text-sm text-neutral-600 break-all select-all font-mono">
+        </div>
+      </div>
+
+      <button id="btn-copy" onclick="copyPixCode()"
+        class="mt-4 w-full bg-neutral-900 hover:bg-black text-white py-3 px-4 rounded-lg font-bold transition-colors shadow-sm active:transform active:scale-[0.98]">
+        Copiar código Pix
+      </button>
+
+      <div id="checking-payment"
+        class="mt-4 hidden items-center justify-center gap-2 text-sm text-amber-600 bg-amber-50 py-2 px-4 rounded-full border border-amber-100 w-full animate-pulse transition-all">
+        <svg class="w-4 h-4 animate-spin hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor"
+            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+          </path>
+        </svg>
+        Aguardando confirmação do pagamento...
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="py-8 text-center text-xs text-neutral-500">
+  © 2026 Portal de Pagamentos.
+</footer>
+<script src="js/iphone.js" defer=""></script>
+</div>
+</main>
+</body>
+
+</html>

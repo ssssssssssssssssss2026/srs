@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel - Gateways de Pagamento</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #0f1117;
+            --surface: #1a1d27;
+            --surface-hover: #22252f;
+            --border: #2a2d3a;
+            --text: #e4e4e7;
+            --text-muted: #71717a;
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --success: #22c55e;
+            --success-bg: rgba(34, 197, 94, 0.1);
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --ironpay: #6366f1;
+            --activepay: #10b981;
+            --unipay: #f59e0b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 span {
+            font-size: 22px;
+        }
+
+        .header-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .online-users {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(99, 102, 241, 0.1);
+            color: #818cf8;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        /* Main Layout */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 32px 20px;
+        }
+
+        /* Gateway Tabs */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            cursor: pointer;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s;
+            color: var(--text-muted);
+        }
+
+        .tab:hover {
+            background: var(--surface-hover);
+            border-color: var(--text-muted);
+        }
+
+        .tab.active {
+            border-color: var(--primary);
+            color: var(--text);
+            background: rgba(99, 102, 241, 0.08);
+        }
+
+        .tab[data-gw="ironpay"].active {
+            border-color: var(--ironpay);
+            background: rgba(99, 102, 241, 0.08);
+        }
+
+        .tab[data-gw="activepay"].active {
+            border-color: var(--activepay);
+            background: rgba(16, 185, 129, 0.08);
+        }
+
+        .tab[data-gw="unipay"].active {
+            border-color: var(--unipay);
+            background: rgba(245, 158, 11, 0.08);
+        }
+
+        .tab-label {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tab-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+        }
+
+        .tab[data-gw="ironpay"] .tab-dot {
+            background: var(--ironpay);
+        }
+
+        .tab[data-gw="activepay"] .tab-dot {
+            background: var(--activepay);
+        }
+
+        .tab[data-gw="unipay"] .tab-dot {
+            background: var(--unipay);
+        }
+
+        /* Card */
+        .card {
+            background: var(--surface);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Form */
+        .field {
+            margin-bottom: 16px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', monospace;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .field input:focus {
+            border-color: var(--primary);
+        }
+
+        .field input::placeholder {
+            color: #4a4a5a;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        /* Active Gateway Badge */
+        .active-badge {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            background: var(--success-bg);
+            color: var(--success);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+        .active-badge.show {
+            display: flex;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--success);
+            color: white;
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 8px 24px rgba(34, 197, 94, 0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Gateway panels */
+        .gw-panel {
+            display: none;
+        }
+
+        .gw-panel.active {
+            display: block;
+        }
+
+        /* Config info */
+        .config-info {
+            background: rgba(99, 102, 241, 0.06);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .config-info strong {
+            color: var(--text);
+        }
+
+        /* Amount field */
+        .amount-field {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .amount-prefix {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* Login Overlay */
+        .login-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .login-overlay.hidden {
+            display: none;
+        }
+
+        .login-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px 32px;
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+        }
+
+        .login-box h2 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .login-box p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            margin-bottom: 16px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .login-box input:focus {
+            border-color: var(--primary);
+        }
+
+        .login-box .login-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .login-box .login-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .login-error {
+            color: var(--danger);
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 12px;
+            display: none;
+        }
+
+        .panel-content.locked {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .tabs {
+                flex-direction: column;
+            }
+
+            .container {
+                padding: 20px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Login Overlay -->
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-box">
+            <h2>🔒 Acesso Restrito</h2>
+            <p>Digite a senha para acessar o painel</p>
+            <input type="password" id="loginPassword" placeholder="••••••••" autofocus>
+            <button class="login-btn" id="loginBtn" onclick="checkPassword()">Entrar</button>
+            <div class="login-error" id="loginError">❌ Senha incorreta</div>
+        </div>
+    </div>
+
+    <!-- Panel Content (hidden until login) -->
+    <div class="panel-content locked" id="panelContent">
+        <div class="header">
+            <h1>⚙️ <span>Painel Administrativo</span></h1>
+            <div class="header-status">
+                <span class="online-users"><span class="status-dot"></span> <span id="online-count">0</span> operando no
+                    funil agora</span>
+                <div style="width: 1px; height: 16px; background: var(--border); margin: 0 8px;"></div>
+                <span class="status-dot" style="background:#22c55e;"></span> Status: Online
+            </div>
+        </div>
+        <div class="container">
+            <!-- Tabs -->
+            <div class="tabs">
+                <div class="tab active" data-gw="ironpay" onclick="switchTab('ironpay')">
+                    <span class="tab-dot"></span>
+                    <span class="tab-label">IronPay</span>
+                </div>
+                <div class="tab" data-gw="activepay" onclick="switchTab('activepay')">
+                    <span class="tab-dot"></span>
+                    <span class="tab-label">ActivePay</span>
+                </div>
+                <div class="tab" data-gw="unipay" onclick="switchTab('unipay')">
+                    <span class="tab-dot"></span>
+                    <span class="tab-label">UniPay</span>
+                </div>
+            </div>
+
+            <!-- Active Gateway Badge -->
+            <div class="active-badge" id="activeBadge">
+                ✅ <span id="badgeText">Gateway ativo: IronPay</span>
+            </div>
+
+            <!-- IronPay Panel -->
+            <div class="gw-panel active" id="panel-ironpay">
+                <div class="card">
+                    <div class="card-title">🔷 Configuração IronPay</div>
+                    <div class="config-info">
+                        <strong>Endpoint:</strong> POST https://api.ironpayapp.com.br/api/public/v1/transactions<br>
+                        <strong>Autenticação:</strong> api_token via query string
+                    </div>
+                    <div class="field">
+                        <label>API Token</label>
+                        <input type="text" id="ironpay-token" placeholder="Cole seu API Token aqui...">
+                    </div>
+                    <div class="field">
+                        <label>Offer Hash (opcional)</label>
+                        <input type="text" id="ironpay-offer" placeholder="Ex: 7becb">
+                    </div>
+                    <div class="field">
+                        <label>Product Hash (opcional)</label>
+                        <input type="text" id="ironpay-product" placeholder="Ex: 7tjdfkshdv">
+                    </div>
+                    <button class="btn btn-primary" onclick="saveGateway('ironpay')">💾 Salvar e Ativar IronPay</button>
+                </div>
+            </div>
+
+            <!-- ActivePay Panel -->
+            <div class="gw-panel" id="panel-activepay">
+                <div class="card">
+                    <div class="card-title">🟢 Configuração ActivePay</div>
+                    <div class="config-info">
+                        <strong>Endpoint:</strong> POST https://api.activepay.com.br/v1/transactions<br>
+                        <strong>Autenticação:</strong> Basic Auth (public_key:secret_key base64)
+                    </div>
+                    <div class="field">
+                        <label>Public Key (pk_...)</label>
+                        <input type="text" id="activepay-pk" placeholder="pk_...">
+                    </div>
+                    <div class="field">
+                        <label>Secret Key (sk_...)</label>
+                        <input type="text" id="activepay-sk" placeholder="sk_...">
+                    </div>
+                    <button class="btn btn-primary" onclick="saveGateway('activepay')">💾 Salvar e Ativar
+                        ActivePay</button>
+                </div>
+            </div>
+
+            <!-- UniPay Panel -->
+            <div class="gw-panel" id="panel-unipay">
+                <div class="card">
+                    <div class="card-title">🟡 Configuração UniPay (FastSoft)</div>
+                    <div class="config-info">
+                        <strong>Endpoint:</strong> POST https://api.fastsoftbrasil.com/api/user/transactions<br>
+                        <strong>Autenticação:</strong> Basic Auth (public_key:secret_key base64)
+                    </div>
+                    <div class="field">
+                        <label>Public Key (pk_...)</label>
+                        <input type="text" id="unipay-pk" placeholder="pk_...">
+                    </div>
+                    <div class="field">
+                        <label>Secret Key (sk_...)</label>
+                        <input type="text" id="unipay-sk" placeholder="sk_...">
+                    </div>
+                    <button class="btn btn-primary" onclick="saveGateway('unipay')">💾 Salvar e Ativar UniPay</button>
+                </div>
+            </div>
+
+            <!-- Configuração Geral -->
+            <div class="card">
+                <div class="card-title">💰 Valor do Produto</div>
+                <div class="field">
+                    <label>Valor em reais (R$)</label>
+                    <div class="amount-field">
+                        <span class="amount-prefix">R$</span>
+                        <input type="text" id="product-amount" placeholder="98,52" value="98,52">
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Nome do produto</label>
+                    <input type="text" id="product-name" placeholder="Feirão Serasa 2026" value="Feirão Serasa 2026">
+                </div>
+                <button class="btn btn-primary" onclick="saveProductConfig()">💾 Salvar Configuração do Produto</button>
+            </div>
+
+            <!-- Configuração Upsell -->
+            <div class="card">
+                <div class="card-title">🔄 Configuração do 1º Upsell</div>
+                <div class="config-info">
+                    Após o pagamento do checkout ser confirmado, o cliente é redirecionado para a primeira página de
+                    upsell.
+                </div>
+                <div class="field">
+                    <label>Valor do 1º Upsell (R$)</label>
+                    <div class="amount-field">
+                        <span class="amount-prefix">R$</span>
+                        <input type="text" id="upsell-amount" placeholder="78,25" value="78,25">
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Título do 1º Upsell</label>
+                    <input type="text" id="upsell-name" placeholder="Pagamento da Taxa Obrigatória"
+                        value="Pagamento da Taxa Obrigatória">
+                </div>
+                <button class="btn btn-primary" onclick="saveUpsellConfig()">💾 Salvar 1º Upsell</button>
+            </div>
+
+            <!-- Configuração IOF (2º Upsell) -->
+            <div class="card">
+                <div class="card-title">🔄 Configuração do IOF (2º Upsell)</div>
+                <div class="config-info">
+                    Após o pagamento do 1º Upsell ser confirmado, o cliente é redirecionado para esta página de IOF.
+                </div>
+                <div class="field">
+                    <label>Valor do IOF (R$)</label>
+                    <div class="amount-field">
+                        <span class="amount-prefix">R$</span>
+                        <input type="text" id="iof-amount" placeholder="41,82" value="41,82">
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Título do IOF</label>
+                    <input type="text" id="iof-name" placeholder="Taxa Obrigatória (IOF)"
+                        value="Taxa Obrigatória (IOF)">
+                </div>
+                <button class="btn btn-primary" onclick="saveIofConfig()">💾 Salvar IOF (2º Upsell)</button>
+            </div>
+
+            <!-- Configuração ICM (3º Upsell) -->
+            <div class="card">
+                <div class="card-title">📦 Configuração do ICM (3º Upsell)</div>
+                <div class="config-info">
+                    Após o pagamento do IOF ser confirmado, o cliente é redirecionado para a página do ICM (Imposto
+                    sobre Circulação de Mercadorias).
+                </div>
+                <div class="field">
+                    <label>Valor do ICM (R$)</label>
+                    <div class="amount-field">
+                        <span class="amount-prefix">R$</span>
+                        <input type="text" id="icm-amount" placeholder="38,50" value="38,50">
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Título da Página (ICM)</label>
+                    <input type="text" id="icm-name" placeholder="Pagamento recebido" value="Pagamento recebido">
+                </div>
+                <button class="btn btn-primary" onclick="saveIcmConfig()">💾 Salvar ICM (3º Upsell)</button>
+            </div>
+
+            <!-- Configuração iPhone (4º Upsell) -->
+            <div class="card">
+                <div class="card-title">📱 Configuração do iPhone (4º Upsell)</div>
+                <div class="config-info">
+                    Após o pagamento do ICM ser confirmado, o cliente é redirecionado para a página final da nova
+                    encomenda taxada.
+                </div>
+                <div class="field">
+                    <label>Valor da Taxa Final (R$)</label>
+                    <div class="amount-field">
+                        <span class="amount-prefix">R$</span>
+                        <input type="text" id="iphone-amount" placeholder="62,50" value="62,50">
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Título da Página (iPhone)</label>
+                    <input type="text" id="iphone-name" placeholder="Atualização do Relatório"
+                        value="Atualização do Relatório">
+                </div>
+                <button class="btn btn-primary" onclick="saveIphoneConfig()">💾 Salvar iPhone (4º Upsell)</button>
+            </div>
+        </div>
+    </div> <!-- /panel-content -->
+
+    <div class="toast" id="toast">✅ Configuração salva!</div>
+
+    <script>
+        const PANEL_PASSWORD = 'Lulaladrao2026';
+
+        function checkPassword() {
+            const input = document.getElementById('loginPassword');
+            const errorEl = document.getElementById('loginError');
+
+            if (input.value === PANEL_PASSWORD) {
+                document.getElementById('loginOverlay').classList.add('hidden');
+                document.getElementById('panelContent').classList.remove('locked');
+                sessionStorage.setItem('painel_auth', 'true');
+                errorEl.style.display = 'none';
+            } else {
+                errorEl.style.display = 'block';
+                input.value = '';
+                input.focus();
+            }
+        }
+
+        // Enter key support
+        document.getElementById('loginPassword').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') checkPassword();
+        });
+
+        // Auto-login if already authenticated in this session
+        if (sessionStorage.getItem('painel_auth') === 'true') {
+            document.getElementById('loginOverlay').classList.add('hidden');
+            document.getElementById('panelContent').classList.remove('locked');
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>
